@@ -38,7 +38,7 @@
    "show": {
     "company": true,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -59,7 +59,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -80,7 +80,7 @@
    "show": {
     "company": true,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -101,7 +101,7 @@
    "show": {
     "company": true,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -126,7 +126,7 @@
    "show": {
     "company": true,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -151,7 +151,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -172,7 +172,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -193,7 +193,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -214,7 +214,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -239,7 +239,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -260,7 +260,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -281,7 +281,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -302,7 +302,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -323,7 +323,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -348,7 +348,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -373,7 +373,7 @@
    "show": {
     "company": true,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -398,7 +398,7 @@
    "show": {
     "company": true,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -423,7 +423,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -444,7 +444,7 @@
    "show": {
     "company": true,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -469,7 +469,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -490,7 +490,7 @@
    "show": {
     "company": true,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -515,7 +515,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -534,9 +534,9 @@
    "comment": "",
    "status": "公開中",
    "show": {
-    "company": false,
+    "company": true,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -561,7 +561,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -586,7 +586,7 @@
    "show": {
     "company": true,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
@@ -611,7 +611,7 @@
    "show": {
     "company": true,
     "friends": false,
-    "members": true
+    "members": false
    },
    "history": [
     {
