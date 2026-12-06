@@ -1,0 +1,628 @@
+{
+ "version": 1,
+ "categories": [
+  "避難・階段",
+  "単体規定",
+  "集団規定",
+  "省エネ",
+  "手続き",
+  "調べもの・ツール"
+ ],
+ "pages": {
+  "company": {
+   "label": "会社向け",
+   "title": "業務アプリ一覧",
+   "intro": "社内で使える建築法規の検討アプリです。"
+  },
+  "friends": {
+   "label": "仲間用",
+   "title": "法規アプリ置き場",
+   "intro": "仲間内で共有している建築法規アプリです。"
+  },
+  "members": {
+   "label": "有料会員向け",
+   "title": "会員向けアプリ",
+   "intro": "会員の方向けのアプリ一覧です。"
+  }
+ },
+ "apps": [
+  {
+   "id": "zumen_mask",
+   "name": "図面枠マスキング",
+   "url": "https://ho-ki-an.github.io/zumen_mask/",
+   "repo": "ho-ki-an/zumen_mask",
+   "category": "調べもの・ツール",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-12-06",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "hinan_axo",
+   "name": "避難安全検証 アクソメ・アニメーション",
+   "url": "https://ho-ki-an.github.io/hinan_axo/",
+   "repo": "ho-ki-an/hinan_axo",
+   "category": "避難・階段",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-11-26",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "heikin-ch",
+   "name": "居室の平均天井高さ計算ツール",
+   "url": "https://ho-ki-an.github.io/heikin-ch/",
+   "repo": "ho-ki-an/heikin-ch",
+   "category": "単体規定",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-11-15",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "musou-ch",
+   "name": "無窓居室判定ツール",
+   "url": "https://ho-ki-an.github.io/musou-ch/",
+   "repo": "ho-ki-an/musou-ch",
+   "category": "単体規定",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-10-29",
+     "text": "更新"
+    },
+    {
+     "date": "2026-10-21",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "jiban-v2",
+   "name": "地盤面MakerⅡ ― ポンチ絵入力",
+   "url": "https://ho-ki-an.github.io/jiban-v2/",
+   "repo": "ho-ki-an/jiban-v2",
+   "category": "集団規定",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-09-10",
+     "text": "更新"
+    },
+    {
+     "date": "2026-08-23",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "kankei",
+   "name": "関係規定ch — 建築基準関係規定チェッカー（令9条＋みなし規定）",
+   "url": "https://ho-ki-an.github.io/kankei/",
+   "repo": "ho-ki-an/kankei",
+   "category": "手続き",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-08-21",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "shudan2",
+   "name": "集団規定 判定ナビ｜建築基準法 第3章",
+   "url": "https://ho-ki-an.github.io/shudan2/",
+   "repo": "ho-ki-an/shudan2",
+   "category": "集団規定",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-08-21",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "shoene_hani",
+   "name": "省エネ　仕様・外皮の入力範囲",
+   "url": "https://ho-ki-an.github.io/shoene_hani/",
+   "repo": "ho-ki-an/shoene_hani",
+   "category": "省エネ",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-08-18",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "tantai",
+   "name": "建築基準法 単体規定(法19〜41条)+施行令 適用判定",
+   "url": "https://ho-ki-an.github.io/tantai/",
+   "repo": "ho-ki-an/tantai",
+   "category": "単体規定",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-08-19",
+     "text": "更新"
+    },
+    {
+     "date": "2026-07-28",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "hokou_kyori",
+   "name": "歩行距離checker | 法規庵",
+   "url": "https://ho-ki-an.github.io/hokou_kyori/",
+   "repo": "ho-ki-an/hokou_kyori",
+   "category": "避難・階段",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-07-14",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "shoene_route",
+   "name": "省エネ適判物件（非住宅） 計画変更・軽微な変更（ルートA・B・C）判定",
+   "url": "https://ho-ki-an.github.io/shoene_route/",
+   "repo": "ho-ki-an/shoene_route",
+   "category": "省エネ",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-07-14",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "shone_hantei",
+   "name": "省エネ基準適合義務・省エネ適判 対象判別フロー",
+   "url": "https://ho-ki-an.github.io/shone_hantei/",
+   "repo": "ho-ki-an/shone_hantei",
+   "category": "省エネ",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-07-14",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "youto_henkou",
+   "name": "用途変更の確認申請 ｜ 建築基準法 法第87条 リファレンス",
+   "url": "https://ho-ki-an.github.io/youto_henkou/",
+   "repo": "ho-ki-an/youto_henkou",
+   "category": "手続き",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-07-14",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "hokoukyori_ch",
+   "name": "歩行距離checker | 法規庵",
+   "url": "https://ho-ki-an.github.io/hokoukyori_ch/",
+   "repo": "ho-ki-an/hokoukyori_ch",
+   "category": "避難・階段",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-10-22",
+     "text": "更新"
+    },
+    {
+     "date": "2026-07-14",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "1top",
+   "name": "基準法のPre-Opinion by帚庵",
+   "url": "https://ho-ki-an.github.io/1top/",
+   "repo": "ho-ki-an/1top",
+   "category": "調べもの・ツール",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-09-07",
+     "text": "更新"
+    },
+    {
+     "date": "2026-07-12",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "kukaku_hinan_b1",
+   "name": "区画避難安全検証法(時間判定法・ルートB1)計算ツール",
+   "url": "https://ho-ki-an.github.io/kukaku_hinan_b1/",
+   "repo": "ho-ki-an/kukaku_hinan_b1",
+   "category": "避難・階段",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-11-24",
+     "text": "更新"
+    },
+    {
+     "date": "2026-07-12",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "kai_hinan_b1",
+   "name": "階避難安全検証法(時間判定法・ルートB1)計算ツール",
+   "url": "https://ho-ki-an.github.io/kai_hinan_b1/",
+   "repo": "ho-ki-an/kai_hinan_b1",
+   "category": "避難・階段",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-11-24",
+     "text": "更新"
+    },
+    {
+     "date": "2026-07-12",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "2c-kaidan",
+   "name": "令121条 直通階段「1 or 2以上」判定ツール",
+   "url": "https://ho-ki-an.github.io/2c-kaidan/",
+   "repo": "ho-ki-an/2c-kaidan",
+   "category": "避難・階段",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-06-28",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "b-kukaku",
+   "name": "耐火種別 × 防火区画 ＋ 防火設備 判定ツール",
+   "url": "https://ho-ki-an.github.io/b-kukaku/",
+   "repo": "ho-ki-an/b-kukaku",
+   "category": "単体規定",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-09-10",
+     "text": "更新"
+    },
+    {
+     "date": "2026-06-28",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "kei-hen",
+   "name": "軽微な変更 / 計画変更 判定ツール（規則3条の2）",
+   "url": "https://ho-ki-an.github.io/kei-hen/",
+   "repo": "ho-ki-an/kei-hen",
+   "category": "手続き",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-06-28",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "jyoubun_sulusulu",
+   "name": "建築基準法・施行令 条文ビューア",
+   "url": "https://ho-ki-an.github.io/jyoubun_sulusulu/",
+   "repo": "ho-ki-an/jyoubun_sulusulu",
+   "category": "調べもの・ツール",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-09-07",
+     "text": "更新"
+    },
+    {
+     "date": "2026-06-24",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "ensho_line",
+   "name": "延焼ライン算定アプリ（令和2年国交告197号）",
+   "url": "https://ho-ki-an.github.io/ensho_line/",
+   "repo": "ho-ki-an/ensho_line",
+   "category": "単体規定",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-06-24",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "road-setback",
+   "name": "道路斜線制限 検討ツール（建築基準法 第56条）",
+   "url": "https://ho-ki-an.github.io/road-setback/",
+   "repo": "ho-ki-an/road-setback",
+   "category": "集団規定",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-06-27",
+     "text": "更新"
+    },
+    {
+     "date": "2026-06-16",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "jiban-maker",
+   "name": "「地盤面」はもう平均です！",
+   "url": "https://ho-ki-an.github.io/jiban-maker/",
+   "repo": "ho-ki-an/jiban-maker",
+   "category": "集団規定",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-08-22",
+     "text": "更新"
+    },
+    {
+     "date": "2026-06-10",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "legal-text-blackout",
+   "name": "legal-text-blackout",
+   "url": "https://ho-ki-an.github.io/legal-text-blackout/",
+   "repo": "ho-ki-an/legal-text-blackout",
+   "category": "調べもの・ツール",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-07-12",
+     "text": "更新"
+    },
+    {
+     "date": "2026-06-08",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
+   "id": "building-regulation-search",
+   "name": "現調表作成Assist",
+   "url": "https://ho-ki-an.github.io/building-regulation-search/",
+   "repo": "ho-ki-an/building-regulation-search",
+   "category": "調べもの・ツール",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": false,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-09-17",
+     "text": "更新"
+    },
+    {
+     "date": "2026-06-05",
+     "text": "初版公開"
+    }
+   ]
+  }
+ ]
+}

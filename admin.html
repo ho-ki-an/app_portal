@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>アプリ管理画面</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif;font-size:14px;color:#1f2328;background:#f6f7f9}
+header{background:#1f2328;color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0}
+header .sp{flex:1}
+#dirty{font-size:12px;color:#ffd33d}
+#src{font-size:12px;opacity:.7}
+button{font:inherit;padding:5px 10px;border:1px solid #d0d7de;border-radius:6px;background:#fff;color:#1f2328;cursor:pointer}
+button:hover{background:#f3f4f6}
+button.primary{background:#1f883d;border-color:#1f883d;color:#fff}
+button.primary:hover{filter:brightness(1.08)}
+button.danger{color:#cf222e}
+button.small{padding:2px 7px;font-size:12px}
+nav{display:flex;gap:4px;padding:10px 16px 0}
+nav button{border-radius:6px 6px 0 0;border-bottom:none;background:#eaeef2}
+nav button.on{background:#fff;font-weight:600}
+.pane{background:#fff;margin:0 16px 16px;border:1px solid #d0d7de;border-radius:0 8px 8px 8px;padding:12px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+input[type=text],input[type=url],input[type=date],input[type=password],input[type=search],select,textarea{font:inherit;padding:4px 7px;border:1px solid #d0d7de;border-radius:5px;background:#fff}
+textarea{width:100%;resize:vertical}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid #eaeef2;padding:5px 6px;text-align:left;vertical-align:middle}
+th{background:#f6f8fa;font-size:12px;position:sticky;top:46px;z-index:1}
+td.c,th.c{text-align:center}
+td .nm{font-weight:600}
+td .sub{font-size:11px;color:#6e7781}
+td .sub a{color:#6e7781}
+tr.st-停止 td{opacity:.5}
+.sw{position:relative;display:inline-block;width:38px;height:21px}
+.sw input{display:none}
+.sw span{position:absolute;inset:0;background:#d0d7de;border-radius:11px;transition:.15s;cursor:pointer}
+.sw span:before{content:"";position:absolute;width:15px;height:15px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.15s}
+.sw input:checked+span{background:#1f883d}
+.sw input:checked+span:before{transform:translateX(17px)}
+.cnt{font-size:11px;color:#6e7781;font-weight:normal}
+.stat{font-size:11px;padding:1px 7px;border-radius:9px;background:#dafbe1;color:#1a7f37;white-space:nowrap}
+.stat.準備中{background:#fff8c5;color:#9a6700}.stat.停止{background:#eaeef2;color:#57606a}
+dialog{border:1px solid #d0d7de;border-radius:10px;padding:0;width:min(760px,95vw);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+dialog .hd{padding:10px 14px;border-bottom:1px solid #eaeef2;display:flex;align-items:center;gap:8px;position:sticky;top:0;background:#fff;z-index:2}
+dialog .hd h2{margin:0;font-size:15px;flex:1}
+dialog .bd{padding:12px 14px;overflow:auto}
+.form{display:grid;grid-template-columns:110px 1fr;gap:8px 10px;align-items:center}
+.form label{font-size:12px;color:#57606a;text-align:right}
+.form input[type=text],.form input[type=url],.form select{width:100%}
+.hist{width:100%;margin-top:6px}
+.hist td{padding:3px 4px}
+.hist input[type=text]{width:100%}
+.hint{font-size:12px;color:#6e7781;margin:4px 0}
+.box{border:1px solid #eaeef2;border-radius:8px;padding:10px;margin-top:12px}
+.box h3{margin:0 0 6px;font-size:13px}
+#commitList{max-height:220px;overflow:auto;font-size:12px}
+#commitList label{display:flex;gap:6px;padding:2px 0}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.pages .box{margin:0}
+.pages input[type=text]{width:100%}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#1f2328;color:#fff;padding:8px 16px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;z-index:20}
+#toast.show{opacity:1}
+.warn{background:#fff8c5;border:1px solid #d4a72c;border-radius:6px;padding:8px 10px;font-size:12px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header>
+  <h1>アプリ管理画面</h1>
+  <span id="src"></span>
+  <span class="sp"></span>
+  <span id="dirty"></span>
+  <button id="saveGh" class="primary">GitHubに保存</button>
+  <button id="dl">apps.jsonをダウンロード</button>
+</header>
+
+<nav>
+  <button data-tab="apps" class="on">アプリ一覧</button>
+  <button data-tab="pages">トップ画面の設定</button>
+  <button data-tab="conn">GitHub接続</button>
+</nav>
+
+<!-- アプリ一覧 -->
+<div class="pane" id="tab-apps">
+  <div class="bar">
+    <input type="search" id="q" placeholder="検索">
+    <select id="fCat"><option value="">すべての分類</option></select>
+    <select id="fAud"><option value="">すべて</option></select>
+    <span class="sp" style="flex:1"></span>
+    <button id="addApp">＋ アプリを追加</button>
+    <button id="scanGh">GitHubから新しいアプリを探す</button>
+  </div>
+  <table>
+    <thead><tr><th style="width:56px">順番</th><th>アプリ</th><th>分類</th><th class="c">状態</th>
+      <th class="c" id="h-company"></th><th class="c" id="h-friends"></th><th class="c" id="h-members"></th><th>最終更新</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+
+<!-- トップ画面の設定 -->
+<div class="pane" id="tab-pages" hidden>
+  <p class="hint">それぞれのトップ画面に表示する見出しと紹介文です。</p>
+  <div class="pages" id="pagesBox"></div>
+  <div class="box">
+    <h3>分類（表示順）</h3>
+    <p class="hint">1行に1つ。トップ画面ではこの順に並びます。</p>
+    <textarea id="cats" rows="7"></textarea>
+  </div>
+</div>
+
+<!-- GitHub接続 -->
+<div class="pane" id="tab-conn" hidden>
+  <p class="hint">管理画面から直接 GitHub の apps.json を更新するための設定です。トークンはこのブラウザの中にだけ保存され、GitHub 以外には送りません。</p>
+  <div class="form" style="max-width:620px">
+    <label>リポジトリ</label><input type="text" id="ghRepo" placeholder="ho-ki-an/app_portal">
+    <label>ブランチ</label><input type="text" id="ghBranch" placeholder="main">
+    <label>ファイル</label><input type="text" id="ghPath" placeholder="apps.json">
+    <label>トークン</label><input type="password" id="ghToken" placeholder="github_pat_...">
+  </div>
+  <div class="bar" style="margin-top:10px">
+    <button id="saveConn" class="primary">接続設定を保存</button>
+    <button id="loadGh">GitHubから最新を読み込む</button>
+    <button id="forget" class="danger">トークンを消す</button>
+  </div>
+  <div class="box">
+    <h3>トークンの作り方</h3>
+    <ol class="hint" style="margin:0;padding-left:18px;line-height:1.8">
+      <li>GitHub → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token</li>
+      <li>Repository access：<b>Only select repositories</b> で app_portal だけを選ぶ</li>
+      <li>Permissions：<b>Contents</b> を <b>Read and write</b> にする</li>
+      <li>できたトークンを上の欄に貼り付けて「接続設定を保存」</li>
+    </ol>
+  </div>
+</div>
+
+<!-- 編集ダイアログ -->
+<dialog id="dlg">
+  <div class="hd"><h2 id="dlgTitle">アプリの編集</h2>
+    <button id="dlgDel" class="danger small">このアプリを削除</button>
+    <button id="dlgClose" class="primary">閉じる</button></div>
+  <div class="bd">
+    <div class="form">
+      <label>アプリ名</label><input type="text" id="eName">
+      <label>URL</label><input type="url" id="eUrl">
+      <label>リポジトリ</label><input type="text" id="eRepo" placeholder="ho-ki-an/xxxx">
+      <label>分類</label><select id="eCat"></select>
+      <label>状態</label><select id="eStatus"><option>公開中</option><option>準備中</option><option>停止</option></select>
+      <label>表示コメント</label><input type="text" id="eComment" placeholder="トップ画面のアプリ名の下に出る一言">
+      <label style="align-self:start">説明</label><textarea id="eDesc" rows="3" placeholder="詳しい説明（任意）"></textarea>
+      <label>公開先</label><div id="eShow" style="display:flex;gap:16px;flex-wrap:wrap"></div>
+    </div>
+    <div class="box">
+      <h3>改訂履歴</h3>
+      <table class="hist"><tbody id="eHist"></tbody></table>
+      <div class="bar" style="margin:6px 0 0"><button id="addHist" class="small">＋ 履歴を追加</button>
+        <button id="fetchCommits" class="small">GitHubのコミットから取り込む</button></div>
+      <div id="commitArea" hidden>
+        <p class="hint">取り込みたいものにチェックを入れて「追加」を押してください。</p>
+        <div id="commitList"></div>
+        <button id="addCommits" class="small primary">チェックしたものを追加</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- GitHubスキャン結果 -->
+<dialog id="scanDlg">
+  <div class="hd"><h2>GitHubにあって一覧に無いリポジトリ</h2><button id="scanClose">閉じる</button></div>
+  <div class="bd"><div id="scanList"></div>
+    <div class="bar" style="margin-top:10px"><button id="scanAdd" class="primary">チェックしたものを追加</button></div></div>
+</dialog>
+
+<div id="toast"></div>
+
+<script>
+const AUD = ['company','friends','members'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => new Date().toLocaleDateString('sv-SE');
+const CONN_KEY = 'appPortal.conn', DRAFT_KEY = 'appPortal.draft';
+
+let data = null, sha = null, dirty = false, editIdx = -1;
+let conn = JSON.parse(localStorage.getItem(CONN_KEY) || '{}');
+
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove('show'),2600); }
+function setDirty(v){
+  dirty=v; $('#dirty').textContent = v ? '● 未保存の変更があります' : '';
+  if(v) localStorage.setItem(DRAFT_KEY, JSON.stringify({at:Date.now(), data}));
+  else localStorage.removeItem(DRAFT_KEY);
+}
+window.addEventListener('beforeunload', e=>{ if(dirty){ e.preventDefault(); e.returnValue=''; } });
+
+/* ---------- 読み込み ---------- */
+function ghHeaders(){ return {'Accept':'application/vnd.github+json', ...(conn.token?{'Authorization':'Bearer '+conn.token}:{})}; }
+function b64ToUtf8(b){ const bin=atob(b.replace(/\n/g,'')); return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))); }
+function utf8ToB64(s){ const bytes=new TextEncoder().encode(s); let bin=''; for(let i=0;i<bytes.length;i+=0x8000) bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000)); return btoa(bin); }
+
+async function loadFromGitHub(){
+  const {repo, branch='main', path='apps.json'} = conn;
+  const r = await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}&t=${Date.now()}`, {headers:ghHeaders(), cache:'no-store'});
+  if(!r.ok) throw new Error('GitHubから読めませんでした（'+r.status+'）');
+  const j = await r.json(); sha = j.sha;
+  return JSON.parse(b64ToUtf8(j.content));
+}
+async function loadLocal(){
+  const r = await fetch('apps.json?t='+Date.now(), {cache:'no-store'});
+  if(!r.ok) throw new Error('apps.json が見つかりません');
+  return r.json();
+}
+async function init(){
+  let src='';
+  try{
+    if(conn.repo && conn.token){ data = await loadFromGitHub(); src='GitHub（'+conn.repo+'）から読込'; }
+    else { data = await loadLocal(); src='公開中の apps.json を読込（保存にはGitHub接続が必要）'; }
+  }catch(err){
+    try{ data = await loadLocal(); src='公開中の apps.json を読込（GitHub接続エラー: '+err.message+'）'; }
+    catch(e2){ data = {version:1, categories:['その他'], pages:{}, apps:[]}; src='新規作成'; }
+  }
+  normalize();
+  const d = JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');
+  if(d && d.data && confirm('保存していない編集内容が残っています（'+new Date(d.at).toLocaleString()+'）。復元しますか？')){
+    data = d.data; normalize(); setDirty(true);
+  } else if(d) localStorage.removeItem(DRAFT_KEY);
+  $('#src').textContent = src;
+  renderAll();
+}
+function normalize(){
+  data.pages ||= {}; data.categories ||= [];
+  const def = {company:'会社向け', friends:'仲間用', members:'有料会員向け'};
+  AUD.forEach(a=>{ data.pages[a] ||= {label:def[a], title:'', intro:''}; data.pages[a].label ||= def[a]; });
+  data.apps ||= [];
+  data.apps.forEach(a=>{ a.show ||= {}; AUD.forEach(k=>a.show[k]=!!a.show[k]); a.history ||= []; a.status ||= '公開中'; });
+}
+
+/* ---------- 描画 ---------- */
+function renderAll(){ renderFilters(); renderRows(); renderPages(); fillConn(); }
+function renderFilters(){
+  const fc=$('#fCat'), v=fc.value;
+  fc.innerHTML='<option value="">すべての分類</option>'+allCats().map(c=>`<option>${esc(c)}</option>`).join('');
+  fc.value=v;
+  const fa=$('#fAud'), va=fa.value;
+  fa.innerHTML='<option value="">公開先：すべて</option>'+AUD.map(a=>`<option value="${a}">${esc(data.pages[a].label)}に公開中</option><option value="!${a}">${esc(data.pages[a].label)}に非公開</option>`).join('');
+  fa.value=va;
+  AUD.forEach(a=>{ const n=data.apps.filter(x=>x.show[a]).length; $('#h-'+a).innerHTML=esc(data.pages[a].label)+'<br><span class="cnt">'+n+'件</span>'; });
+}
+function allCats(){ const c=[...data.categories]; data.apps.forEach(a=>{ if(a.category && !c.includes(a.category)) c.push(a.category); }); return c; }
+const latest = a => (a.history||[]).map(h=>h.date).sort().pop() || '';
+function renderRows(){
+  const kw=$('#q').value.trim().toLowerCase(), cat=$('#fCat').value, aud=$('#fAud').value;
+  const tb=$('#rows'); tb.innerHTML='';
+  data.apps.forEach((a,i)=>{
+    if(kw && ![a.name,a.id,a.comment,a.description,a.repo].join(' ').toLowerCase().includes(kw)) return;
+    if(cat && a.category!==cat) return;
+    if(aud){ const neg=aud[0]==='!', k=aud.replace('!',''); if(neg===a.show[k]) return; }
+    const tr=document.createElement('tr'); tr.className='st-'+a.status;
+    tr.innerHTML=`<td><button class="small" data-up="${i}" title="上へ">▲</button><button class="small" data-dn="${i}" title="下へ">▼</button></td>
+      <td><div class="nm">${esc(a.name)}</div><div class="sub">${a.comment?esc(a.comment)+'　':''}<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.url)}</a></div></td>
+      <td>${esc(a.category)}</td><td class="c"><span class="stat ${esc(a.status)}">${esc(a.status)}</span></td>
+      ${AUD.map(k=>`<td class="c"><label class="sw"><input type="checkbox" data-sw="${i}" data-k="${k}" ${a.show[k]?'checked':''}><span></span></label></td>`).join('')}
+      <td style="font-size:12px">${esc(latest(a))}</td>
+      <td><button class="small" data-edit="${i}">編集</button></td>`;
+    tb.appendChild(tr);
+  });
+  if(!tb.children.length) tb.innerHTML='<tr><td colspan="9" style="text-align:center;color:#6e7781;padding:20px">該当するアプリがありません</td></tr>';
+}
+$('#rows').addEventListener('click', e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.edit) openEdit(+b.dataset.edit);
+  if(b.dataset.up){ move(+b.dataset.up,-1); }
+  if(b.dataset.dn){ move(+b.dataset.dn,1); }
+});
+$('#rows').addEventListener('change', e=>{
+  const s=e.target; if(!s.dataset.sw) return;
+  data.apps[+s.dataset.sw].show[s.dataset.k]=s.checked; setDirty(true); renderFilters();
+});
+function move(i,d){ const j=i+d; if(j<0||j>=data.apps.length) return; [data.apps[i],data.apps[j]]=[data.apps[j],data.apps[i]]; setDirty(true); renderRows(); }
+['#q','#fCat','#fAud'].forEach(s=>$(s).addEventListener('input',renderRows));
+
+/* ---------- タブ ---------- */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  ['apps','pages','conn'].forEach(t=>$('#tab-'+t).hidden = t!==b.dataset.tab);
+});
+
+/* ---------- トップ画面の設定 ---------- */
+function renderPages(){
+  $('#pagesBox').innerHTML = AUD.map(a=>{ const p=data.pages[a]; return `<div class="box">
+    <h3>${esc(p.label)}　<a href="${a}.html" target="_blank" style="font-weight:normal;font-size:12px">表示を確認 ↗</a></h3>
+    <div class="form" style="grid-template-columns:70px 1fr">
+      <label>呼び名</label><input type="text" data-p="${a}" data-f="label" value="${esc(p.label)}">
+      <label>見出し</label><input type="text" data-p="${a}" data-f="title" value="${esc(p.title)}">
+      <label style="align-self:start">紹介文</label><textarea rows="3" data-p="${a}" data-f="intro">${esc(p.intro)}</textarea>
+    </div></div>`; }).join('');
+  $('#cats').value = data.categories.join('\n');
+}
+$('#pagesBox').addEventListener('input', e=>{ const t=e.target; if(!t.dataset.p) return; data.pages[t.dataset.p][t.dataset.f]=t.value; setDirty(true); if(t.dataset.f==='label') renderFilters(); });
+$('#cats').addEventListener('change', ()=>{ data.categories=$('#cats').value.split('\n').map(s=>s.trim()).filter(Boolean); setDirty(true); renderFilters(); });
+
+/* ---------- 編集ダイアログ ---------- */
+function openEdit(i){
+  editIdx=i; const a=data.apps[i];
+  $('#dlgTitle').textContent='アプリの編集：'+a.name;
+  $('#eName').value=a.name; $('#eUrl').value=a.url||''; $('#eRepo').value=a.repo||'';
+  $('#eCat').innerHTML=allCats().map(c=>`<option>${esc(c)}</option>`).join('')+'<option value="__new">（新しい分類…）</option>';
+  $('#eCat').value=a.category; $('#eStatus').value=a.status;
+  $('#eComment').value=a.comment||''; $('#eDesc').value=a.description||'';
+  $('#eShow').innerHTML=AUD.map(k=>`<label style="display:flex;gap:6px;align-items:center;color:#1f2328;font-size:13px"><span class="sw"><input type="checkbox" data-es="${k}" ${a.show[k]?'checked':''}><span></span></span>${esc(data.pages[k].label)}</label>`).join('');
+  $('#eShow').querySelectorAll('.sw').forEach(s=>s.onclick=e=>{ if(e.target.tagName!=='INPUT'){ const c=s.querySelector('input'); c.checked=!c.checked; c.dispatchEvent(new Event('change',{bubbles:true})); e.preventDefault(); } });
+  $('#commitArea').hidden=true;
+  renderHist(); $('#dlg').showModal();
+}
+function cur(){ return data.apps[editIdx]; }
+function renderHist(){
+  const a=cur(); a.history.sort((x,y)=>y.date.localeCompare(x.date));
+  $('#eHist').innerHTML = a.history.map((h,j)=>`<tr><td style="width:150px"><input type="date" data-hd="${j}" value="${esc(h.date)}"></td>
+    <td><input type="text" data-ht="${j}" value="${esc(h.text)}"></td><td style="width:40px"><button class="small danger" data-hx="${j}">✕</button></td></tr>`).join('')
+    || '<tr><td class="hint">履歴はまだありません</td></tr>';
+}
+const bind=(sel,key)=>$(sel).addEventListener('input',()=>{ cur()[key]=$(sel).value; setDirty(true); });
+bind('#eName','name'); bind('#eUrl','url'); bind('#eRepo','repo'); bind('#eComment','comment'); bind('#eDesc','description');
+$('#eStatus').addEventListener('change',()=>{ cur().status=$('#eStatus').value; setDirty(true); });
+$('#eCat').addEventListener('change',()=>{
+  let v=$('#eCat').value;
+  if(v==='__new'){ v=(prompt('新しい分類の名前')||'').trim(); if(!v){ $('#eCat').value=cur().category; return; } if(!data.categories.includes(v)) data.categories.push(v); }
+  cur().category=v; setDirty(true); openEdit(editIdx);
+});
+$('#eShow').addEventListener('change',e=>{ const k=e.target.dataset.es; if(!k) return; cur().show[k]=e.target.checked; setDirty(true); });
+$('#eHist').addEventListener('input',e=>{ const t=e.target; if(t.dataset.hd) cur().history[+t.dataset.hd].date=t.value; if(t.dataset.ht) cur().history[+t.dataset.ht].text=t.value; setDirty(true); });
+$('#eHist').addEventListener('change',e=>{ if(e.target.dataset.hd) renderHist(); });
+$('#eHist').addEventListener('click',e=>{ const j=e.target.dataset.hx; if(j===undefined) return; cur().history.splice(+j,1); setDirty(true); renderHist(); });
+$('#addHist').onclick=()=>{ cur().history.unshift({date:today(), text:''}); setDirty(true); renderHist(); $('#eHist input[type=text]').focus(); };
+$('#dlgClose').onclick=()=>$('#dlg').close();
+$('#dlg').addEventListener('close',()=>{ renderFilters(); renderRows(); });
+$('#dlgDel').onclick=()=>{
+  if(!confirm('「'+cur().name+'」を一覧から削除しますか？（GitHubのリポジトリ自体は消えません）')) return;
+  data.apps.splice(editIdx,1); setDirty(true); $('#dlg').close();
+};
+
+/* コミット取り込み */
+$('#fetchCommits').onclick=async()=>{
+  const repo=cur().repo; if(!repo){ alert('リポジトリ（ho-ki-an/xxxx）を入力してください'); return; }
+  $('#commitList').textContent='読み込み中…'; $('#commitArea').hidden=false;
+  try{
+    const r=await fetch(`https://api.github.com/repos/${repo}/commits?per_page=50`,{headers:ghHeaders()});
+    if(!r.ok) throw new Error(r.status===403?'GitHubの回数制限に達しました。しばらく待つか、GitHub接続でトークンを設定してください':'読み込めませんでした（'+r.status+'）');
+    const list=await r.json();
+    const have=new Set(cur().history.map(h=>h.date+'|'+h.text));
+    $('#commitList').innerHTML=list.map((c,j)=>{
+      const d=new Date(c.commit.author.date).toLocaleDateString('sv-SE'), m=c.commit.message.split('\n')[0];
+      const dup=have.has(d+'|'+m);
+      return `<label><input type="checkbox" data-c="${j}" data-d="${d}" data-m="${esc(m)}" ${dup?'disabled':''}><b>${d}</b> ${esc(m)}${dup?'（追加済み）':''}</label>`;
+    }).join('') || '（コミットがありません）';
+  }catch(err){ $('#commitList').textContent=err.message; }
+};
+$('#addCommits').onclick=()=>{
+  const sel=[...$('#commitList').querySelectorAll('input:checked')];
+  sel.forEach(c=>cur().history.push({date:c.dataset.d, text:c.dataset.m}));
+  if(sel.length){ setDirty(true); renderHist(); toast(sel.length+'件を履歴に追加しました'); }
+  $('#commitArea').hidden=true;
+};
+
+/* アプリ追加 */
+$('#addApp').onclick=()=>{
+  const name=(prompt('アプリ名')||'').trim(); if(!name) return;
+  data.apps.unshift({id:'app'+Date.now(), name, url:'', repo:'', category:data.categories[0]||'その他', description:'', comment:'', status:'準備中', show:{company:false,friends:false,members:false}, history:[{date:today(),text:'登録'}]});
+  setDirty(true); renderRows(); openEdit(0);
+};
+
+/* GitHubスキャン */
+$('#scanGh').onclick=async()=>{
+  const owner=(conn.repo||'ho-ki-an/').split('/')[0] || 'ho-ki-an';
+  try{
+    const r=await fetch(`https://api.github.com/users/${owner}/repos?per_page=100&sort=created`,{headers:ghHeaders()});
+    if(!r.ok) throw new Error('読み込めませんでした（'+r.status+'）');
+    const repos=await r.json();
+    const known=new Set(data.apps.map(a=>(a.repo||'').toLowerCase()));
+    const self=(conn.repo||'').toLowerCase();
+    const fresh=repos.filter(x=>!known.has(x.full_name.toLowerCase()) && x.full_name.toLowerCase()!==self);
+    $('#scanList').innerHTML = fresh.length ? fresh.map((x,j)=>`<label style="display:flex;gap:8px;padding:3px 0"><input type="checkbox" data-j="${j}" ${x.has_pages?'checked':''}>
+      <span><b>${esc(x.name)}</b>　<span class="hint">作成 ${x.created_at.slice(0,10)}${x.has_pages?'':'（Pages未公開）'}</span></span></label>`).join('')
+      : '<p class="hint">新しいリポジトリはありません。</p>';
+    $('#scanList')._fresh=fresh; $('#scanDlg').showModal();
+  }catch(err){ alert(err.message); }
+};
+$('#scanClose').onclick=()=>$('#scanDlg').close();
+$('#scanAdd').onclick=async()=>{
+  const fresh=$('#scanList')._fresh||[]; const sel=[...$('#scanList').querySelectorAll('input:checked')].map(c=>fresh[+c.dataset.j]);
+  for(const x of sel){
+    const url=`https://${x.owner.login.toLowerCase()}.github.io/${x.name}/`;
+    let name=x.name;
+    try{ const h=await (await fetch(url)).text(); const m=h.match(/<title[^>]*>([\s\S]*?)<\/title>/i); if(m) name=m[1].trim(); }catch(e){}
+    const hist=[{date:x.created_at.slice(0,10),text:'初版公開'}];
+    data.apps.unshift({id:x.name, name, url, repo:x.full_name, category:data.categories[0]||'その他', description:x.description||'', comment:'', status:'公開中', show:{company:false,friends:false,members:false}, history:hist});
+  }
+  if(sel.length){ setDirty(true); renderAll(); toast(sel.length+'件追加しました。公開先と分類を設定してください'); }
+  $('#scanDlg').close();
+};
+
+/* ---------- 保存 ---------- */
+function json(){ return JSON.stringify(data,null,1)+'\n'; }
+$('#dl').onclick=()=>{
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([json()],{type:'application/json'})); a.download='apps.json'; a.click();
+  toast('apps.json をダウンロードしました。リポジトリの apps.json と差し替えてください');
+};
+$('#saveGh').onclick=async()=>{
+  if(!conn.repo||!conn.token){ alert('先に「GitHub接続」タブでリポジトリとトークンを設定してください'); document.querySelector('nav [data-tab=conn]').click(); return; }
+  const {repo, branch='main', path='apps.json'}=conn;
+  const btn=$('#saveGh'); btn.disabled=true; btn.textContent='保存中…';
+  try{
+    if(!sha){ try{ const r=await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`,{headers:ghHeaders(),cache:'no-store'}); if(r.ok) sha=(await r.json()).sha; }catch(e){} }
+    const msg=(prompt('変更内容のメモ（GitHubの履歴に残ります）','アプリ一覧を更新')||'アプリ一覧を更新');
+    const put=async()=>fetch(`https://api.github.com/repos/${repo}/contents/${path}`,{method:'PUT',headers:{...ghHeaders(),'Content-Type':'application/json'},
+      body:JSON.stringify({message:msg, content:utf8ToB64(json()), branch, ...(sha?{sha}:{})})});
+    let r=await put();
+    if(r.status===409||r.status===422){
+      if(!confirm('GitHub上の apps.json が別の場所で更新されています。こちらの内容で上書きしますか？')) throw new Error('保存を取りやめました');
+      const g=await fetch(`https://api.github.com/repos/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`,{headers:ghHeaders(),cache:'no-store'});
+      sha=(await g.json()).sha; r=await put();
+    }
+    if(!r.ok){ const t=await r.json().catch(()=>({})); throw new Error((t.message||'')+'（'+r.status+'）'); }
+    sha=(await r.json()).content.sha; setDirty(false);
+    toast('GitHubに保存しました。1〜2分でトップ画面に反映されます');
+  }catch(err){ alert('保存できませんでした: '+err.message); }
+  btn.disabled=false; btn.textContent='GitHubに保存';
+};
+
+/* ---------- 接続設定 ---------- */
+function fillConn(){ $('#ghRepo').value=conn.repo||''; $('#ghBranch').value=conn.branch||'main'; $('#ghPath').value=conn.path||'apps.json'; $('#ghToken').value=conn.token||''; }
+$('#saveConn').onclick=()=>{
+  conn={repo:$('#ghRepo').value.trim(), branch:$('#ghBranch').value.trim()||'main', path:$('#ghPath').value.trim()||'apps.json', token:$('#ghToken').value.trim()};
+  localStorage.setItem(CONN_KEY, JSON.stringify(conn)); sha=null; toast('接続設定を保存しました');
+};
+$('#loadGh').onclick=async()=>{
+  if(dirty && !confirm('未保存の変更は消えます。GitHubから読み込み直しますか？')) return;
+  try{ data=await loadFromGitHub(); normalize(); setDirty(false); renderAll(); $('#src').textContent='GitHub（'+conn.repo+'）から読込'; toast('読み込みました'); }
+  catch(err){ alert(err.message); }
+};
+$('#forget').onclick=()=>{ conn.token=''; localStorage.setItem(CONN_KEY, JSON.stringify(conn)); fillConn(); toast('トークンを消しました'); };
+
+init();
+</script>
+</body>
+</html>
