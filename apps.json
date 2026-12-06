@@ -36,9 +36,9 @@
    "comment": "",
    "status": "公開中",
    "show": {
-    "company": false,
+    "company": true,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -59,7 +59,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -78,9 +78,9 @@
    "comment": "",
    "status": "公開中",
    "show": {
-    "company": false,
+    "company": true,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -99,9 +99,9 @@
    "comment": "",
    "status": "公開中",
    "show": {
-    "company": false,
+    "company": true,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -124,9 +124,9 @@
    "comment": "",
    "status": "公開中",
    "show": {
-    "company": false,
+    "company": true,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -151,7 +151,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -172,7 +172,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -193,7 +193,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -214,7 +214,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -239,7 +239,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -260,7 +260,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -281,7 +281,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -302,7 +302,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -323,7 +323,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -348,7 +348,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -371,9 +371,9 @@
    "comment": "",
    "status": "公開中",
    "show": {
-    "company": false,
+    "company": true,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -396,9 +396,9 @@
    "comment": "",
    "status": "公開中",
    "show": {
-    "company": false,
+    "company": true,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -423,7 +423,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -442,9 +442,9 @@
    "comment": "",
    "status": "公開中",
    "show": {
-    "company": false,
+    "company": true,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -469,7 +469,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -488,9 +488,9 @@
    "comment": "",
    "status": "公開中",
    "show": {
-    "company": false,
+    "company": true,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -515,7 +515,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -536,7 +536,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -561,7 +561,7 @@
    "show": {
     "company": false,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -584,9 +584,9 @@
    "comment": "",
    "status": "公開中",
    "show": {
-    "company": false,
+    "company": true,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
@@ -609,9 +609,9 @@
    "comment": "",
    "status": "公開中",
    "show": {
-    "company": false,
+    "company": true,
     "friends": false,
-    "members": false
+    "members": true
    },
    "history": [
     {
