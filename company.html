@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>アプリ一覧</title>
 <link rel="stylesheet" href="portal.css">
-<style>:root{--hd:#243b53}</style>
+<style>:root{--hd:#243b53}
+/* 背景のロゴ（薄く固定表示） */
+body::before{content:"";position:fixed;right:-4vmin;bottom:-6vmin;width:70vmin;height:70vmin;
+  background:url(logo.png) no-repeat center/contain;opacity:.07;mix-blend-mode:multiply;pointer-events:none;z-index:0}
+header,main,footer{position:relative;z-index:1}
+.card{background:rgba(255,255,255,.88)}
+</style>
 </head>
 <body data-audience="company">
 <header><div class="in">
