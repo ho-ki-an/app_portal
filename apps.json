@@ -27,6 +27,27 @@
  },
  "apps": [
   {
+   "id": "dr_reviewer",
+   "name": "DRレビュワー",
+   "url": "https://ho-ki-an.github.io/dr_reviewer/",
+   "repo": "ho-ki-an/dr_reviewer",
+   "category": "避難・階段",
+   "description": "",
+   "comment": "",
+   "status": "公開中",
+   "show": {
+    "company": true,
+    "friends": false,
+    "members": false
+   },
+   "history": [
+    {
+     "date": "2026-12-12",
+     "text": "初版公開"
+    }
+   ]
+  },
+  {
    "id": "zumen_mask",
    "name": "図面枠マスキング",
    "url": "https://ho-ki-an.github.io/zumen_mask/",
